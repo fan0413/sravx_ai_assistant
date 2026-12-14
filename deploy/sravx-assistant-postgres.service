@@ -1,0 +1,16 @@
+[Unit]
+Description=SRAVX AI Assistant on PostgreSQL host
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/sravx-assistant
+EnvironmentFile=/home/ubuntu/.config/sravx/assistant.env
+ExecStart=/home/ubuntu/sravx-assistant/.venv/bin/python -m uvicorn app.main:app --host 10.0.0.16 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

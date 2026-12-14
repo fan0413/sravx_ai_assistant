@@ -1,0 +1,12 @@
+fastapi==0.135.1
+uvicorn==0.46.0
+langchain==1.2.12
+langchain-openai==1.1.11
+langchain-deepseek==1.0.1
+langchain-postgres==0.0.19
+langgraph-checkpoint-postgres==3.0.5
+psycopg[binary]==3.3.3
+psycopg-pool==3.3.0
+python-dotenv==1.2.1
+httpx==0.28.1
+rich==14.3.3

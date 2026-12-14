@@ -1,14 +1,19 @@
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 import httpx
+from app.product_cards import product_card
+
+
+def catalog_result(content, cards=None):
+    return content, {'products': cards or []}
 
 class Product(BaseModel):
     keyword: str=Field(description="商品关键词如弯剪，牙剪，梳子之类",
                        min_length=1,
                        max_length=100,)
 
-@tool(args_schema=Product)
-def search_products(keyword: str)->dict:
+@tool(args_schema=Product, response_format='content_and_artifact')
+def search_products(keyword: str)->tuple[dict, dict]:
     """
     按关键词查询商城已上架商品，用于具体商品推荐、价格及在售查询。
 不用于回答一般钢材、尺寸或剪型知识。
@@ -33,7 +38,7 @@ timeout、query_failed、invalid_response表示查询异常，
     keyword = keyword.strip()
 
     if not keyword:
-        return {"status": "invalid_input", "products": []}
+        return catalog_result({"status": "invalid_input", "products": []})
 
     try:
         response = httpx.get(
@@ -46,13 +51,13 @@ timeout、query_failed、invalid_response表示查询异常，
 
         response.raise_for_status()
         if not isinstance(body, dict) or body.get("success") is not True:
-            return {"status": "query_failed", "products": []}
+            return catalog_result({"status": "query_failed", "products": []})
 
         items = body.get("data")
         if not isinstance(items, list) or any(
             not isinstance(item, dict) for item in items
         ):
-            return {"status": "invalid_response", "products": []}
+            return catalog_result({"status": "invalid_response", "products": []})
 
         products = [
             {
@@ -62,19 +67,21 @@ timeout、query_failed、invalid_response表示查询异常，
              "description": item.get("desc"),
             }
             for item in items
+            if not any(marker in str(item.get('name', '')) for marker in ('测试', '勿购', '测试勿拍'))
         ]
 
-        return {
+        cards = [card for item in items if (card := product_card(item)) is not None]
+        return catalog_result({
             "status": "ok",
             "keyword": keyword,
             "products": products,
             "note": "仅返回第一页最多5个。",
-        }
+        }, cards)
 
     except httpx.TimeoutException:
-        return {"status": "timeout", "products": []}
+        return catalog_result({"status": "timeout", "products": []})
     except httpx.HTTPError:
-        return {"status": "query_failed", "products": []}
+        return catalog_result({"status": "query_failed", "products": []})
     except ValueError:
-        return {"status": "invalid_response", "products": []}
+        return catalog_result({"status": "invalid_response", "products": []})
 

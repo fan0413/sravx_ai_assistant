@@ -13,3 +13,4 @@ private/
 .idea/
 __pycache__/
 *.py[cod]
+release/

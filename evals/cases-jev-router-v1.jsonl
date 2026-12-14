@@ -1,0 +1,16 @@
+{"id": "R01", "message": "你好", "history": [], "expected": {"needs_knowledge": false, "needs_products": false}, "split": "development"}
+{"id": "R02", "message": "谢谢，暂时不买了", "history": [], "expected": {"needs_knowledge": false, "needs_products": false}, "split": "development"}
+{"id": "R03", "message": "七点五寸换成厘米是多少？", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R04", "message": "对称手柄左手就能用吗？", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R05", "message": "Pro一般用什么材料？", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R06", "message": "列出店里在售的弯剪", "history": [], "expected": {"needs_knowledge": false, "needs_products": true}, "split": "development"}
+{"id": "R07", "message": "帮我查七寸直剪有哪些价格", "history": [], "expected": {"needs_knowledge": false, "needs_products": true}, "split": "development"}
+{"id": "R08", "message": "看看弯剪有哪些，顺便解释与直剪的区别", "history": [], "expected": {"needs_knowledge": true, "needs_products": true}, "split": "development"}
+{"id": "R09", "message": "只解释Basic和Pro的定位，不用推荐具体商品", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R10", "message": "不要查知识库，直接告诉我七寸是不是七市寸", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R11", "message": "那七点五呢？", "history": [{"role": "user", "content": "七寸直剪换算是多少厘米？"}], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R12", "message": "改看七点五寸弯剪，右手", "history": [{"role": "user", "content": "帮我找七寸直剪"}], "expected": {"needs_knowledge": false, "needs_products": true}, "split": "development"}
+{"id": "R13", "message": "列出牙剪，顺便解释和鱼骨剪的区别", "history": [], "expected": {"needs_knowledge": true, "needs_products": true}, "split": "development"}
+{"id": "R14", "message": "只解释弯剪和直剪的区别，不用推荐商品", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R15", "message": "鱼骨剪跟牙剪用途上差在哪里？", "history": [], "expected": {"needs_knowledge": true, "needs_products": false}, "split": "development"}
+{"id": "R16", "message": "帮我找右手七寸弯剪，300元以内", "history": [], "expected": {"needs_knowledge": false, "needs_products": true}, "split": "development"}
